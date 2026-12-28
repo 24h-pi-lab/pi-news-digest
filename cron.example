@@ -1,0 +1,7 @@
+# pi-news-digest - daily AI news digest to Discord
+# Install:  crontab -e   then paste the line below and adjust the path.
+# Cron uses the system timezone:  timedatectl
+#   KST:  sudo timedatectl set-timezone Asia/Seoul
+
+# Every day at 07:00
+0 7 * * * cd /home/pi/pi-news-digest && set -a && . ./.env && set +a && /usr/bin/python3 news_digest.py >> digest.log 2>&1
